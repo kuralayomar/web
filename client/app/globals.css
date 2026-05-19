@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 3, 7, 18;
+    --background-end-rgb: 3, 7, 18;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    /* Use dynamic viewport height — fixes iOS safari address bar overlap */
+    min-height: 100dvh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #030712;
+    color: white;
+    -webkit-font-smoothing: antialiased;
+    /* Prevent unwanted zoom on double-tap on iOS */
+    touch-action: manipulation;
+    /* Prevent text selection on touch */
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Allow text selection inside description text */
+p, span, h1, h2, h3 {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Prevent iOS rubber band overscroll on body */
+body {
+    overscroll-behavior: none;
+}
+
+/* Hide scrollbar */
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@layer utilities {
+    /* Floating blob animation */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50%        { transform: translateY(-30px) scale(1.05); }
+    }
+    @keyframes float-delay {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50%        { transform: translateY(20px) scale(0.95); }
+    }
+
+    /* Slide up for advice card */
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glow pulse for bounding boxes */
+    @keyframes glowPulse {
+        0%, 100% { opacity: 1; }
+        50%       { opacity: 0.6; }
+    }
+
+    .animate-float {
+        animation: float 7s ease-in-out infinite;
+    }
+    .animate-float-delay {
+        animation: float-delay 9s ease-in-out infinite;
+    }
+    .animate-slideUp {
+        animation: slideUp 0.35s ease-out forwards;
+    }
+    .animate-glowPulse {
+        animation: glowPulse 2s ease-in-out infinite;
+    }
+}

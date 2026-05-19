@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YOLOv8 WASM Test</title>
+    <script src="/ort.min.js"></script>
+</head>
+<body>
+    <h1>YOLOv8 WASM Test</h1>
+    <p id="status">Loading...</p>
+    <script>
+        ort.env.wasm.wasmPaths = "/";
+        
+        async function testModel() {
+            try {
+                document.getElementById('status').innerText = 'Downloading model...';
+                // Try to load the model from our public folder
+                const session = await ort.InferenceSession.create('/models/yolov8n.onnx', {
+                    executionProviders: ['wasm']
+                });
+                document.getElementById('status').innerText = 'Model loaded SUCCESSFULLY!';
+                console.log("Session:", session);
+            } catch (e) {
+                document.getElementById('status').innerText = 'ERROR: ' + e.message;
+                console.error(e);
+            }
+        }
+        
+        testModel();
+    </script>
+</body>
+</html>

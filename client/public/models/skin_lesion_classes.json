@@ -1,0 +1,15 @@
+{
+  "names": {
+    "0": "Melanoma",
+    "1": "Basal Cell Carcinoma",
+    "2": "Squamous Cell Carcinoma",
+    "3": "Actinic Keratosis",
+    "4": "Vascular Lesion",
+    "5": "Dermatofibroma",
+    "6": "Benign Keratosis"
+  },
+  "nc": 7,
+  "dataset": "makhresearch/skin-lesion-segmentation-classification",
+  "model": "yolov8n",
+  "task": "skin lesion detection"
+}
